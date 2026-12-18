@@ -1,0 +1,49 @@
+{% extends "items/base.html" %}
+{% block title %}Cafe Items{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-1">Cafe Items</h2>
+        <p class="text-muted mb-0">View and manage your menu.</p>
+    </div>
+    <a href="{% url 'item_add' %}" class="btn btn-success">+ Add Item</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Item Name</th>
+                    <th>Price (₹)</th>
+                    <th>Type</th>
+                    <th style="width: 190px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.item_name }}</td>
+                    <td>₹{{ item.price }}</td>
+                    <td>
+                        {% if item.type.name|lower == "veg" %}
+                            <span class="badge text-bg-success">Veg</span>
+                        {% else %}
+                            <span class="badge text-bg-danger">{{ item.type.name }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'item_edit' item.id %}" class="btn btn-primary btn-sm">Edit</a>
+                        <a href="{% url 'item_delete' item.id %}" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center py-4">No items added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
